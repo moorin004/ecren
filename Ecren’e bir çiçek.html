@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ecren’e bir çiçek</title>
+<meta name="claude:search" content="Ecren için hazırlanmış romantik bir sayfa. Yıldızlar, çiçekler ve kalpler arasında açan bir gül ile Evet ve Hayır butonları var.">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(circle at 50% 30%,#4a1c5c,#1b0b33 55%,#0c0620);color:#ffe9f2;font:500 18px/1.7 Quicksand,sans-serif;text-align:center;min-height:100vh;overflow-x:hidden}
+main{position:relative;z-index:1;max-width:620px;margin:auto;padding:36px 20px 60px}
+h1{font:700 clamp(52px,15vw,92px)/1.1 'Dancing Script',cursive;color:#ff8fbc;text-shadow:0 0 18px #ff4f97}
+svg{width:100%;max-width:380px;overflow:visible}
+.stem{stroke:#5fd08a;stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:300;animation:grow 2s both}
+.bloom{animation:bloom 1.6s 1.4s cubic-bezier(.3,1.6,.5,1) both;transform-origin:0 0}
+.sway{animation:sway 5s ease-in-out infinite;transform-origin:200px 390px}
+@keyframes grow{from{stroke-dashoffset:300}}
+@keyframes bloom{from{transform:scale(0) rotate(-120deg)}}
+@keyframes sway{50%{transform:rotate(3deg)}}
+button{font:700 18px Quicksand,sans-serif;border:0;border-radius:40px;padding:14px 28px;margin:8px;cursor:pointer;background:#ff5c9d;color:#2a0618;box-shadow:0 0 22px #ff5c9d99}
+button.alt{background:transparent;color:#ffd3e4;box-shadow:inset 0 0 0 2px #ff8fbc}
+button:focus-visible{outline:3px solid #ffe27a;outline-offset:3px}
+.letter{background:#fff3f7;color:#451530;border-radius:20px;padding:28px 22px;margin:24px 0;box-shadow:0 0 40px #ff6fae88;animation:open .8s both}
+@keyframes open{from{opacity:0;transform:scale(.7) translateY(30px)}}
+.letter p{margin-bottom:14px}
+[hidden]{display:none!important}
+.star,.fx{position:fixed;pointer-events:none}
+.star{color:#ffe27a;text-shadow:0 0 8px #ffd34d;animation:twinkle ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.15;transform:scale(.5)}}
+.fx{top:0;z-index:2;animation:fall linear forwards}
+@keyframes fall{from{transform:translateY(-40px)}to{transform:translateY(105vh) rotate(360deg)}}
+#choices{display:flex;flex-wrap:wrap;justify-content:center;align-items:center}
+.full{position:fixed;inset:0;z-index:5;margin:0;border-radius:0;width:100%;height:100%;font-size:22vw!important}
+#reply{font:700 clamp(32px,9vw,52px)/1.35 'Dancing Script',cursive;color:#ff9cc5;text-shadow:0 0 16px #ff4f97}
+.deco{position:fixed;pointer-events:none;opacity:.65;animation:twinkle 4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.fx{display:none}}
+</style>
+</head>
+<body>
+<main>
+<svg viewBox="0 0 400 420" role="img" aria-label="Açan kırmızı gül">
+<g class="sway">
+<path class="stem" d="M200 410Q185 310 200 180"/>
+<path fill="#3f9d63" d="M193 320q-85 15-110-55 80-25 110 55M197 280q75 0 100-70-80-10-100 70"/>
+<g transform="translate(200 140)"><g class="bloom" stroke="#7a0622" stroke-width="3" stroke-linejoin="round">
+<path fill="#c10f3a" d="M0 100C-70 100-125 40-105-40-80-30-65-35-55-60-30-105 35-105 55-60 70-40 85-35 105-40 125 40 70 100 0 100Z"/>
+<path fill="#e01e4c" d="M-105-40C-110 45-55 85 10 80-45 55-70 10-55-60-65-38-85-32-105-40ZM105-40C110 45 55 90-20 82 45 60 72 15 55-60 68-40 85-32 105-40Z"/>
+<path fill="#a80a30" d="M-55-50C-35-90 35-90 55-50 55 10 30 40 0 42-30 40-55 10-55-50Z"/>
+<path fill="#e8305c" d="M-55-50C-40 0 0 10 45-25 40 30 10 48-10 45-45 35-60-5-55-50Z"/>
+<path fill="none" d="M-32-55C-15-78 28-75 34-50 38-25-5-15-18-36-25-55 5-66 14-50 18-40 4-34-2-42"/>
+<path fill="#d4184a" d="M-90 20C-60 55-20 60 10 45 45 62 75 45 90 18 85 75 45 100 0 100-45 100-85 75-90 20Z"/>
+</g></g>
+</g>
+</svg>
+<div id="choices">
+<button id="yes">Evet</button>
+<button class="alt" id="no">Hayır</button>
+</div>
+<p id="reply" aria-live="polite" hidden>Bunu diyeceğini biliyordum 29 Temmuz 16.10 tarihinden devam ediyoruz!</p>
+</main>
+<script>
+const rnd=n=>Math.random()*n;
+for(let i=0;i<60;i++){const s=document.createElement('span');s.className='star';s.textContent=i%3?'•':'✦';s.style.cssText=`left:${rnd(100)}%;top:${rnd(100)}%;font-size:${8+rnd(14)}px;animation-duration:${1.5+rnd(3)}s;animation-delay:-${rnd(4)}s`;document.body.append(s)}
+function drop(){const e=document.createElement('span');e.className='fx';e.textContent=['💖','💗','🌸','🌷','💕','🌹'][rnd(6)|0];e.style.cssText=`left:${rnd(95)}%;font-size:${14+rnd(18)}px;animation-duration:${5+rnd(5)}s`;document.body.append(e);e.onanimationend=()=>e.remove()}
+setInterval(()=>{if(!document.hidden)drop()},450);
+let n=0;
+no.onclick=()=>{n++;if(n<8){const k=1+n*.45;yes.style.fontSize=18*k+'px';yes.style.padding=`${14*k}px ${28*k}px`}else{yes.classList.add('full');no.hidden=true}};
+yes.onclick=()=>{choices.hidden=true;reply.hidden=false;scrollTo(0,0);for(let i=0;i<60;i++)setTimeout(drop,i*40)};
+for(let i=0;i<22;i++){const e=document.createElement('span');e.className='deco';e.textContent=['🌸','🌷','💖','🌹','💕'][i%5];e.style.cssText=`left:${i%2?rnd(20):74+rnd(20)}%;top:${rnd(95)}%;font-size:${18+rnd(20)}px;animation-delay:-${rnd(4)}s`;document.body.append(e)}
+</script>
+</body>
+</html>
